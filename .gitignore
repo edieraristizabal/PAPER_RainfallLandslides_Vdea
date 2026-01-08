@@ -5,3 +5,6 @@ DATA/shape_files/dem_aburra_12.tif
 DATA/shape_files/dem_amva_12.tif
 project.qgz
 land_env/
+# No subir datos pesados
+DATA/shape_files/
+
