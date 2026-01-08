@@ -1,0 +1,904 @@
+%Version 3.1 December 2024
+% See section 11 of the User Manual for version history
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                                                 %%
+%% Please do not use \input{...} to include other tex files.       %%
+%% Submit your LaTeX manuscript as one .tex document.              %%
+%%                                                                 %%
+%% All additional figures and files should be attached             %%
+%% separately and not embedded in the \TeX\ document itself.       %%
+%%                                                                 %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%\documentclass[referee,sn-basic]{sn-jnl}% referee option is meant for double line spacing
+
+%%=======================================================%%
+%% to print line numbers in the margin use lineno option %%
+%%=======================================================%%
+
+\documentclass[lineno,pdflatex,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+%\documentclass[lineno,pdflatex,sn-mathphys-num]{sn-jnl}
+%%=========================================================================================%%
+%% the documentclass is set to pdflatex as default. You can delete it if not appropriate.  %%
+%%=========================================================================================%%
+
+%%\documentclass[sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+
+%%Note: the following reference styles support Namedate and Numbered referencing. By default the style follows the most common style. To switch between the options you can add or remove Numbered in the optional parenthesis. 
+%%The option is available for: sn-basic.bst, sn-chicago.bst%  
+ 
+%%\documentclass[pdflatex,sn-nature]{sn-jnl}% Style for submissions to Nature Portfolio journals
+%%\documentclass[pdflatex,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}% Math and Physical Sciences Numbered Reference Style
+%%\documentclass[pdflatex,sn-mathphys-ay]{sn-jnl}% Math and Physical Sciences Author Year Reference Style
+%%\documentclass[pdflatex,sn-aps]{sn-jnl}% American Physical Society (APS) Reference Style
+%%\documentclass[pdflatex,sn-vancouver-num]{sn-jnl}% Vancouver Numbered Reference Style
+%%\documentclass[pdflatex,sn-vancouver-ay]{sn-jnl}% Vancouver Author Year Reference Style
+%%\documentclass[pdflatex,sn-apa]{sn-jnl}% APA Reference Style
+%%\documentclass[pdflatex,sn-chicago]{sn-jnl}% Chicago-based Humanities Reference Style
+
+%%%% Standard Packages
+%%<additional latex packages if required can be included here>
+
+\usepackage{graphicx}%
+\usepackage{multirow}%
+\usepackage{amsmath,amssymb,amsfonts}%
+\usepackage{amsthm}%
+\usepackage{mathrsfs}%
+\usepackage[title]{appendix}%
+\usepackage{xcolor}%
+\usepackage{textcomp}%
+\usepackage{manyfoot}%
+\usepackage{booktabs}%
+\usepackage{algorithm}%
+\usepackage{algorithmicx}%
+\usepackage{algpseudocode}%
+\usepackage{listings}%
+
+\usepackage{xcolor}
+\newcommand{\revone}[1]{\textcolor{red}{#1}}     % Revisor 1
+\newcommand{\revtwo}[1]{\textcolor{orange}{#1}}  % Revisor 2
+%%%%
+
+%%%%%=============================================================================%%%%
+%%%%  Remarks: This template is provided to aid authors with the preparation
+%%%%  of original research articles intended for submission to journals published 
+%%%%  by Springer Nature. The guidance has been prepared in partnership with 
+%%%%  production teams to conform to Springer Nature technical requirements. 
+%%%%  Editorial and presentation requirements differ among journal portfolios and 
+%%%%  research disciplines. You may find sections in this template are irrelevant 
+%%%%  to your work and are empowered to omit any such section if allowed by the 
+%%%%  journal you intend to submit to. The submission guidelines and policies 
+%%%%  of the journal take precedence. A detailed User Manual is available in the 
+%%%%  template package for technical guidance.
+%%%%%=============================================================================%%%%
+
+%% as per the requirement new theorem styles can be included as shown below
+\theoremstyle{thmstyleone}%
+\newtheorem{theorem}{Theorem}%  meant for continuous numbers
+%%\newtheorem{theorem}{Theorem}[section]% meant for sectionwise numbers
+%% optional argument [theorem] produces theorem numbering sequence instead of independent numbers for Proposition
+\newtheorem{proposition}[theorem]{Proposition}% 
+%%\newtheorem{proposition}{Proposition}% to get separate numbers for theorem and proposition etc.
+
+\theoremstyle{thmstyletwo}%
+\newtheorem{example}{Example}%
+\newtheorem{remark}{Remark}%
+
+\theoremstyle{thmstylethree}%
+\newtheorem{definition}{Definition}%
+
+\raggedbottom
+%%\unnumbered% uncomment this for unnumbered level heads
+
+\begin{document}
+
+\title[Article Title]{Landslide timing and rainfall regimes in a rapidly urbanizing tropical mountain valley in Colombia}
+
+%%=============================================================%%
+%% GivenName	-> \fnm{Joergen W.}
+%% Particle	-> \spfx{van der} -> surname prefix
+%% FamilyName	-> \sur{Ploeg}
+%% Suffix	-> \sfx{IV}
+%% \author*[1,2]{\fnm{Joergen W.} \spfx{van der} \sur{Ploeg} 
+%%  \sfx{IV}}\email{iauthor@gmail.com}
+%%=============================================================%%
+
+\author*[1,2]{\fnm{Edier V.} \sur{Aristizábal}}\email{aristizabal@unal.edu.co}
+\equalcont{These authors contributed equally to this work.}
+
+\author*[1]{\fnm{Oscar I.} \sur{Sanchez}}\email{oisanchezp@unal.edu.co}
+\equalcont{These authors contributed equally to this work.}
+
+\author[2]{\fnm{Oliver} \sur{Korup}}
+
+\affil*[1]{\orgdiv{Departamento de Geociencias y Medio Ambiente}, \orgname{Universidad Nacional de Colombia}, \orgaddress{\street{Facultad de Minas}, \city{Medellín}, \postcode{050041}, \state{Antioquia}, \country{Colombia}}}
+
+\affil[2]{\orgdiv{Institute of Environmental Science and Geography}, \orgname{University of Potsdam}, \city{Potsdam},\country{Germany}}
+
+%%==================================%%
+%% Sample for unstructured abstract %%
+%%==================================%%
+
+\abstract{Rainfall-triggered landslides are a common natural hazard in the Colombian Andes, where they have caused both human and economic losses. We investigate the relationship between rainfall patterns and reported landslide occurrences in the rapidly urbanizing Aburrá Valley, northern Colombian Andes, over the course of hours to decades. We intersect data from rainfall radar and gauge records with catalogues of time-stamped landslides, and explore how yearly, monthly, and daily rainfall variations influence the timing of reported landslides. We find that La Niña phases of the El Niño-Southern Oscillation (ENSO) significantly increased rainfall, particularly during otherwise dry periods, thus raising soil moisture levels before the onset of rainy seasons. We also observe a distinct bimodal annual rainfall regime, with both the highest rainfall and landslide activity from April to June (AMJ) and September to November (SON). Finally, diurnal rainfall exhibits distinct afternoon convective peaks and prolonged nocturnal rainfall, which together predispose hillslopes to failure. Anthropogenic influences, such as unregulated construction and altered drainage systems, also compromise the stability of urbanized slopes. Our study underscores the need for rainfall-based early warning systems that account for oscillations in decadal, annual, and daily rainfall, as well as anthropogenic drivers to address landslide hazards effectively in this dynamic urban area, and similar ones in tropical mountains.}
+
+\keywords{Rainfall, Landslides, ENSO, Tropics}
+
+%%\pacs[JEL Classification]{D8, H51}
+
+%%\pacs[MSC Classification]{35A01, 65L10, 65L12, 65L20, 65L70}
+
+\maketitle
+
+\section{Introduction}\label{sec1}
+
+\par Rainfall-triggered landslides are frequent and often damaging natural hazards in tropical mountains that combine steep topography and intense and highly variable precipitation \citep{Aristizabal2020SpatialAndes,Gomez2023SpatialDatabases,Petley2012GlobalLandslides}. In the Colombian Andes, approximately 92\% of all recorded landslides in past decades were rainfall-triggered \citep{Aristizabal2020SpatialAndes}. At the global scale, reported proportions vary across different catalogues, with about 51\% in the DesInventar database, 75\% in the Global Fatal Landslide Database \citep{Froude2018Global2016}, and 92\% in the NASA Global Landslide Catalog. \rev{However, global landslide databases are affected by reporting biases, and some explicitly acknowledge an underrepresentation of earthquake-triggered landslides} \citep{Froude2018Global2016}. When synthesizing multiple datasets, \citet{Gomez2023SpatialDatabases} estimated that, on average, \rev{around} 60\% of reported landslides worldwide are rainfall-triggered, highlighting both the prominence of rainfall as a trigger \rev{and the uncertainties inherent in global inventories}.
+
+\par Over the past two decades, advances in rainfall forecasting, real-time monitoring, and critical rainfall thresholds have promoted effective Landslide Early Warning Systems (LEWS), thanks to technologies such as high-resolution weather radar (e.g., Doppler radar), satellite-based rainfall estimates (e.g., NASA’s TRMM and GPM missions), and machine learning algorithms for rainfall threshold prediction in neural networks or decision trees \citep{Joyce2004CMORPH:Resolution, Merghadi2020MachinePerformance}. However, remaining challenges include issues of data availability in remote areas and appropriate methods of integrating socio-economic factors into predictive models.
+
+\par LEWS that use critical rainfall thresholds have been particularly useful, and able to save lives through timely evacuation \citep{Larsen2008Rainfall-triggeredStrategies}, because it is easy and cost-effective to monitor rainfall over large areas, at least compared to other landslide-triggering factors, such as soil moisture, which requires local instrumentation. For example, during the passage of Cyclone Freddy in 2023, Mozambique's early warning system issued timely alerts, allowing residents to prepare and evacuate in advance, thereby avoiding more casualties \citep{WorldBank2020UrbanColombia}.
+
+\par Rainfall thresholds, however, vary across regions, and need to be adapted to local geomorphology \citep{Guzzetti2020}, land use \citep{Petley2012GlobalLandslides}, and regional climate \citep{IPCC2023ClimateBasis}. The pioneering study of \citet{Caine1980TheFlow} proposed a global framework for rainfall intensity-duration thresholds for shallow landslides. Subsequent work adapted these thresholds: \citet{Brand1984RelationshipKong} noted that, for Hong Kong, tailored thresholds were needed to suit local conditions. Similarly, Rio-Watch in Brazil and the Seattle LEWS in the United States have used customized rainfall thresholds for local conditions, and have been successful in reducing landslide losses \citep{Ortigao2004Rio-Watch:System, Chleborad2006RainfallProbability}.
+
+\par In Colombia, the concept of rainfall thresholds for landslide initiation has been explored since the early work by \citet{Paz1989PrecipitacionAburra}, \citet{Gomez1990RelacionBucaramanga} and \citet{Naranjo1994EstabilidadManizales}. Case studies, such as those by \cite{Mayorga2003MetodologiaColombia}, \citet{Arango2000ZonificacionManizales}, and \citet{Moreno2006LaDiaria}, provided early insights on rainfall-induced landslides for different parts of the country. More recent work by \citet{Gomez2023AntecedentAndes} offered updated thresholds that incorporated advanced methodologies and more comprehensive datasets, thus improving the accuracy and broader applicability of these thresholds.
+
+\par Recent studies also looked into the variability and similarity of rainfall thresholds that trigger urban landslides \citep{Froude2018Global2016, Gariano2015CalibrationItaly, Gariano2016LandslidesClimate, Bogaard2016LandslidePressure}. For example, \citet{Luna2024UrbanGlobally} compiled landslide data from 26 cities worldwide, and proposed that urban landslides tend to occur under similar rainfall conditions, despite differences in climate, topography, and urbanization. This suggests that anthropogenic factors promote more similar rainfall thresholds needed to trigger landslides.
+
+\par Our study aims to elucidate the relationship between rainfall and landslide occurrences in the rapidly urbanizing Aburrá Valley, Colombian Andes, and analyzes time-stamped landslides over the course of several hours to several decades. We also investigate the influence of anthropogenic activities on landslides in this highly urbanized valley. Rather than focusing on obtaining specific rainfall thresholds, we explore the rainfall–landslide relationship by combining radar and in-situ gauge records with multiple landslide databases. This integration captures rainfall variability more effectively than any single source: radar provides high spatial and temporal resolution, and gauges deliver long-term accurate point measurements. Likewise, combining landslide inventories can mitigate the spatial biases intrinsic to each dataset. Report-based inventories, such as disaster response logs and media reports, tend to be biased toward urban areas and include mainly small events that are rapidly mitigated or removed before they can even be detected by remote sensing. In contrast, satellite-based inventories offer more spatially consistent coverage, particularly in rural areas, but \rev{lack precise timestamps, typically constraining event timing to windows of weeks to months due to cloud cover}. This complementary use of data sources improves overall coverage and reliability, and allows a more nuanced understanding of rainfall–landslide dynamics in both urban and rural contexts.
+
+
+
+%The Introduction section, of referenced text \cite{bib1} expands on the background of the work (some overlap with the Abstract is acceptable). The introduction should not include subheadings.
+
+%Springer Nature does not impose a strict layout as standard however authors are advised to check the individual requirements for the journal they are planning to submit to as there may be journal-level preferences. When preparing your text please also be aware that some stylistic choices are not supported in full text XML (publication version), including coloured font. These will not be replicated in the typeset article if it is accepted. 
+
+\section{Geomorphic and hydrometeorological setting of the Colombia Andes}\label{sec2}
+
+
+\par The mountainous terrain of the Andes extends for some 282,500~km$^2$, or roughly a third, of Colombia. The Colombian Andes have geomorphic and hydroclimatological characteristics that result from their tectonic and equatorial setting. The mountain belt formed by the diagonal convergence of the Nazca and Caribbean oceanic plates with the South American continental plate \citep{Trenkamp2002WideObservations}. This active tectonic setting has led to intense crustal deformation, uplift, and faulting, creating a highly varied and rugged topography \citep{Cediel2003TectonicBlock}. These geological processes also affect the regional landslide susceptibility by creating steep slopes and zones of structural weakness, which, when combined with intense rainfall, make the area particularly prone to slope failures. \revtwo{In the Aburrá Valley, hillslope materials are dominated by residual soils developed on deeply weathered bedrock and by colluvial slope deposits derived from long-term mass wasting processes. No geomorphic evidence of glacial or periglacial landforms exists within the valley itself. The predominance of thick residual soils and colluvial deposits in the Aburrá Valley contributes to strong spatial variability in soil thickness, texture, and hydraulic properties, which locally modulate infiltration, pore-pressure development, and hillslope stability under intense or prolonged rainfall.}
+
+\par The Colombian Andes receive highly variable rainfall tied to various atmospheric process regimes, i.e. the meridional migration of the Intertropical Convergence Zone (ITCZ); three Low-Level Jets (LLJs: Caribbean, CHOCO and Eastern Andean or CAO); the Mesoscale Convective Systems (MCSs); Tropical Easterly Waves (TEWs); and the Madden-Julian Oscillation (MJO) \citep{Poveda2024HidrologiaColombia}. All these regimes are influenced by the El Niño Southern Oscillation (ENSO) \citep{Poveda2004LaDiurna}, though more so along the Pacific and in the Andes. The Andean topography in turn also affects regional weather dynamics by enhancing deep convection with localized intense storms that often trigger flash floods and landslides \citep{Poveda2011Hydro-climaticHotspots}.
+
+\par The migration of the ITCZ plays a key role in regulating the bimodal annual cycle of precipitation, with marked rainy seasons from March to May and September to November, and drier seasons from December to February and June to August \citep{Mesa1999SpatialColombia, Pabon2001ClimaticSpanish, Poveda2011Hydro-climaticHotspots}. The influence of the ITCZ is further modulated by the interaction of three LLJs. The CHOCO LLJ brings warm, humid Pacific air onshore; its velocity peaks in the late afternoon and at night, when convective activity over the western cordillera is strongest, thereby intensifying rainfall during the wet seasons, especially in western and central Colombia. The Caribbean LLJ carries moisture from the Caribbean Sea, affecting rainfall in northern and western Colombia in a  bimodal annual cycle, with maximum velocities from June to July and December to January, and minimum velocities from October to November and April to May. The CAO LLJ transports moisture from the Amazon basin, and impacts the eastern regions. This jet has the highest wind velocities during the early morning hours. The CHOCO and CAO wind velocities are complementary, i.e. out-of-phase, throughout the year. The MCSs are organized clusters of thunderstorms that can cover hundreds of square kilometers and persist for several hours or even days. MCSs over Colombia often develop during the evening and reach their maximum size during the midnight and early morning hours. The MJO is a large-scale (spanning thousands of kilometers) atmospheric wave that propagates eastward across the tropical Indian and Pacific Oceans. It is characterized by alternating regions of enhanced and suppressed rainfall, with cycles of 30–90 days. The MJO's westerly phase corresponds to periods when its convective activity and enhanced rainfall are located over the western Pacific, while the easterly phase represents suppressed rainfall in that region. Rainfall over the Andes intensifies during the westerly phase of the MJO and weakens during the easterly phase. The MJO's impact on the diurnal cycle, during the westerly (easterly) phase, the diurnal cycle of precipitation is greater (lesser) than the long-term average, while the phase of the diurnal cycle remains unaltered \citep{Poveda2004LaDiurna, Poveda2024HidrologiaColombia}.
+
+\par The El Niño-Southern Oscillation (ENSO) is characterized by fluctuations in sea surface temperatures in the tropical Pacific Ocean, leading to global atmospheric circulation changes. El Niño or warm phases reduce rainfall in Colombia, particularly during the first rainy season (April-May), resulting in drier conditions. Conversely, La Niña or cold phases enhance rainfall, leading to wetter conditions, especially during the second rainy season (September-November) \citep{Mesa1999SpatialColombia, Pabon2001ClimaticSpanish, Poveda2011Hydro-climaticHotspots}. The impact of ENSO on rainfall in Colombia is related to the modulation of the CHOCO LLJ. La Niña conditions strengthen the CHOCO, increasing moisture advection from the Pacific into Colombia. During La Niña, the Caribe LLJ tends to weaken, with increased moisture convergence over the Caribbean leading to enhanced rainfall, particularly during the June-July-August (JJA) season. ENSO also modulates the TEW, reducing high-frequency activity from February to April and from July to October during El Niño, while increasing it during La Niña. This pattern is linked to lower (higher) tropical easterly wave activity (4–6 days) over the Caribbean. Reduced (increased) high-frequency activity in July-October and February-April is observed during El Niño (La Niña) years. This activity is associated with lower (higher) tropical easterly wave (4–6 day) activity over the Caribbean.
+
+\par Before this backdrop of hydroclimatic variability, the rapid expansion of settlements on steep valley flanks has greatly increased landslide exposure. Colombia’s population reached 52 million in 2024, 77 \% of whom live in urban areas \citep{DANE2018Resultados2018, WorldBank2020UrbanColombia}. Roughly 34 million people inhabit the Andean highlands, yielding an average density of 112 inhabitants km$^{-2}$ \citep{DANE2018Resultados2018}. A nationwide inventory of 32,022 landslides from 1900–2016 shows that 93 \% occurred in the Andes, home to 80 \% of the population \citep{Aristizabal2020SpatialAndes}. Here we focus on the Aburrá Valley, which is among Colombia's main economic centers. Its estimated population is 4.1 million, with 95\% living in urban areas that occupy 26\% of the territory (approximately 340 km² of urban area). The largest cities in the valley include Medellín (2.5 million), Bello (562,000), and Itagüí (300,000), although many of the surrounding slopes are also inhabited. Urban growth has been remarkably rapid in the 20th century, with the population of the valley increasing 30-fold, from 103,300 inhabitants in 1905 to over 3.3 million by 2005 \citep{Nieto2025CoupledLandslides}. Landslides account for three out of ten disasters in the region, with 75\% of disaster-related casualties occurring annually \citep{Aristizabal2020SpatialAndes}.
+
+\revtwo{Previous studies indicate that the occupation of progressively steeper hillslopes in the Aburrá Valley accelerated mainly during the second half of the 20th century, driven by rapid demographic growth, rural–urban migration, and informal settlement processes \citep{Nieto2025CoupledLandslides}. Existing evidence suggests that the recent increase in landslide impacts is largely associated with increased exposure due to urban expansion into unstable terrain, rather than with a fundamental change in the regional rainfall regime \citep{Luna2024UrbanGlobally}. Disentangling the relative contributions of long-term climatic variability and anthropogenic pressure would require dedicated analyses combining historical land-use reconstructions, slope occupation timelines, and extreme rainfall statistics, which represent an important direction for future research.}
+
+
+\section{Data}
+
+\subsection{Rainfall}
+
+\par We obtained rainfall data from two rain-gauge networks, i.e. the Empresas Públicas de Medellín (EPM; \href{https://www.epm.com.co}{epm.com.co}) network, and the Early Warning System of Medellín and the Aburrá Valley (SIATA; \href{https://geoportal.siata.gov.co/}{siata.gov.co}) (Table~\ref{tab:rainfall}, Fig.~\ref{fig:redes}a). The EPM network consists of 16 stations distributed across the Aburrá Valley and provides measurements from 1948 to 2017. This long time series is a key advantage of the EPM network and allows for estimates of decadal rainfall trends. Measurements were recorded daily from 1948 to 1993, and at one-hour intervals thereafter. The SIATA network with 142 stations has been operational since 2012 and collecting data at one-minute intervals. The large number of rain gauges with frequent measurements makes the SIATA network particularly useful for capturing short-duration, high-intensity rainfall events that often trigger landslides.
+
+\par We also used rainfall estimates derived from a C-band Doppler weather radar operated by SIATA. This radar station, located east of the study area at an elevation of 2,780 m a.s.l., operates at wavelengths of 4–8 cm and has an optimal range of approximately 120 km when set to a 1° elevation angle; these characteristics make it ideal for monitoring rainfall patterns in the region’s mountainous terrain. The radar data have a spatial resolution of 128 m and have been collected every 5–6 minutes since 2016. Rainfall was estimated from the raw reflectivity data using the quantitative precipitation estimation (QPE) equation proposed by \citet{SepulvedaBerrio2015EstimacionAburra}.
+
+\begin{table}[h]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{|c|p{6cm}|p{6cm}|c|}
+        \hline
+        \textbf{Source} & \textbf{Description} & \textbf{Data Characteristics} & \textbf{Time Period} \\ \hline
+        In Situ Rain Gauges (EPM) & 16 rain gauge stations installed in the Aburrá Valley by Empresas Públicas de Medellín (EPM). & - Daily data from 1948 to 1993 \newline - 5-minute interval data from 1994 to 2017 & 1948-2017 \\ \hline
+        In Situ Rain Gauges (SIATA) & Early Warning System of Medellín and the Aburrá Valley (SIATA) with ca. 142 stations. & - Data collected at 1-min intervals \newline - Some stations operational since 2012 \newline - Aggregated to hourly, daily, monthly, and annual observations & 2012-Present \\ \hline
+        Rainfall from SIATA Weather Radar & C-band Doppler radar using the QPE technique. & - Scans every 5-6 minutes \newline - Spatial resolution of 128 m \newline - Operating range of 120 km at a \newline 1° elevation angle & 2016-Present \\ \hline
+    \end{tabular}%
+    }
+    \caption{Summary of rainfall data.}
+    \label{tab:rainfall}
+\end{table}
+
+\subsection{Landslides}
+
+\par We compiled landslide data from three databases (Table~\ref{tab:landslides}, Fig.~\ref{fig:redes}b). The catalogue by the GEOHAZARDS research group at the National University of Colombia (\href{https://geohazards.com.co/#aboutus}{geohazards.com.co}), lists 2,083 landslides from 1950 to 2023, which were compiled from disaster reports and media sources \citep{Aristizabal2025Geohazard:Antioquia}. Its long temporal coverage allows a historical analysis of landslide events, though only at moderate spatial accuracy ($\sim$100 m), lacks timestamps, and a bias towards urban areas. 
+
+\par The second database is from the Departamento Administrativo de Gestión del Riesgo de Desastres (DAGRD; \href{https://www.medellin.gov.co/es/dagrd/}{medellin.gov.co}) of Medellín, and has 1,318 landslides reported from 2010 to 2024, with date and time information for each event. These records were derived from emergency calls to DAGRD, and fully cover only the district of Medellín, with incomplete data for other municipalities in the Aburrá Valley. 
+
+\revone{The third database comprises 5,962 landslides mapped from high-resolution optical satellite imagery (Google Earth) and corresponds to the inventory compiled by \citet{Aristizbal2025}. This inventory covers landslides that occurred between 1970 and 2023 across the northern Colombian Andes. For the purposes of this study, we used the subset spanning 2002 to 2024 within the Aburrá Valley. Although landslide timing is uncertain in this catalogue, it provides high spatial accuracy of landslide locations throughout the entire study area.}\\
+
+\revtwo{Landslides and road damage occurring within the study area are primarily reported through local and regional emergency response and risk management agencies, particularly the Departamento Administrativo de Gestión del Riesgo de Desastres (DAGRD) and the Departamento Administrativo de Gestión del Riesgo de Desastres de Antioquia (DAGRAN) at the departmental level. Consequently, many landslides affecting roads in the Aburrá Valley are already implicitly included within the GEOHAZARDS and DAGRD inventories used in this study. For this reason, and to avoid duplication and inconsistencies among datasets, separate road maintenance records were not incorporated in the present analysis.}
+
+
+% Requires: \usepackage{graphicx}
+\begin{table}[h]
+    \centering
+    \begin{tabular}{|p{2cm}|p{1.5cm}|p{1.5cm}|p{3cm}|p{3cm}|}
+        \hline
+        \textbf{Database} & \textbf{Number of Records} & \textbf{Period} & \textbf{Uncertainty in Date and Time of Event} & \textbf{Uncertainty in Location} \\ \hline
+        GEOHAZARDS & 2,083 & 1950 - 2023 & Day, month, and year; moderate to high uncertainties; does not include event time. & Latitude and longitude with moderate to high uncertainties. \\ \hline
+        DAGRD & 1,318 & 2010 - 2024 & Hour, day, month, and year with moderate to low uncertainties. & Latitude and longitude with moderate to low uncertainties. \\ \hline
+        Remote Sensors Inventory & 5,962 & 2002 - 2024 & Does not include date or time of event occurrence. & Latitude and longitude with low uncertainties. \\ \hline
+    \end{tabular}
+    \caption{Summary of landslide databases}
+    \label{tab:landslides}
+\end{table}
+
+
+\begin{figure}[ht!]
+ \begin{minipage}{.48\linewidth}
+    \centering
+  \includegraphics[width=.9\textwidth]{figures/fig01a.png}
+  \end{minipage}\quad
+  \begin{minipage}{.48\linewidth}
+    \centering
+      {\includegraphics[width=.9\textwidth]{figures/fig01b.png}}
+  \end{minipage}
+    \caption{(a) Location of rain-gauge networks and C-band radar station. (b) Mapped landslide locations from three different inventories.}
+    \label{fig:redes}
+\end{figure}
+
+
+\section{Temporal analysis}
+
+\subsection{Annual to monthly variations}
+
+Fig.~\ref{fig:annual} shows monthly rainfall and landslide reports (\revone{GEOHAZARDS}) from 1950 to 2023 together with the ENSO phases. Landslide reports increased notably from the 1980s, with $>$300 per year in the late 1990s and early 2000s, followed by a slight decrease in the past two decades. Before the 1980s, the lower number of recorded landslides may reflect sparser reporting and less systematic inventories; however, this remains a supposition rather than a verified fact and cannot be established with available evidence. After the 1980s, mean annual rainfall fluctuated around 2000~mm, with more frequent peaks during La Niña years. Years with high rainfall are positively correlated with high landslide counts (Fig.~\ref{fig:annual}). La Niña phases associated with many landslides were those of 1989-1990, 1999-2001, and 2011-2012. Still, several El Niño phases, such as 1993-1994, 1997-1998, and 2016-2017, also had high numbers of landslides. May and October stand out as the months with the highest average rainfall, separated by drier periods in January and July. The same bimodal pattern holds for landslide reports, and indicates a covariance between rainfall and landslide activity. Both El Niño and La Niña phases were more prominent from September to February. While the rainy season in SON was strongly influenced by ENSO phases, the rainy season in AMJ with slightly more landslides had more years with ENSO-neutral phases.
+
+\par Fig.~\ref{fig:monthly} shows the seasonality of both rainfall totals and landslide reports (GEOHAZARDS), with generally more (fewer) landslide reports during La Niña (El Niño) and a peak in the second rainy season in October. During AMJ, however, most landslides happened during the neutral phase of ENSO. Differences in rainfall between La Niña and El Niño phases were most pronounced during the dry season between June and September. 
+
+\begin{figure}[ht!]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/fig02.png}
+  \caption{Annual and monthly distribution of 2,026 reported landslides (bubbles) in relation to rainfall and ENSO phases in the Aburrá Valley, Colombian Andes, from 1950 to 2023. ENSO data are from \citet{NOAA2024}. Marginal plots show the annual number of reported landslides (gray bars) alongside annual and montly rainfall totals (blue lines).}
+  \label{fig:annual}
+\end{figure}
+
+\begin{figure}[ht!]
+  \centering
+  \includegraphics[width=0.70\textwidth]{figures/fig03.png}
+  \caption{Monthly distribution of rainfall totals (dashed lines) and reported landslides (bars) in different ENSO phases, 1950-2023.}
+  \label{fig:monthly}
+\end{figure}
+
+
+\subsection{Daily to hourly variations}
+
+\par Fig.~\ref{fig:daily} shows the variability of daily rainfall during La Niña and El Niño phases, with an earlier onset of the rainy seasons during La Niña. Although the maximum rainfall is similar for both phases, we observe pronounced differences during the dry seasons, with daily rainfall during El Niño being 20-30\% lower than during La Niña. Similarly, the distribution of landslide reports also has two distinct peaks that largely coincide with the rainy seasons.
+
+
+\par Fig.~\ref{fig:hourly_monthly_ENSO} reveals two distinct times of day with high rainfall, i.e. an afternoon peak (13:00–17:00) from September to June, and a longer peak around midnight (22:00–02:00) from March to November. Peaks in hourly rainfall averages were more pronounced during La Niña. The afternoon rainfall hardly occurred during El Niño from June to September and during the neutral phase (JJA). Overall, it hardly rained between 04:00 and 12:00 throughout the year. The number of landslide reports \revone{in the DAGRD database} tends to vary more on a monthly than on an hourly basis. Landslides were rare from June to September during El Niño, and from September to December during the neutral phase; May and June had the highest landslide counts during this phase. The hourly distribution of landslides appears largely uniform except for a peak at midnight.
+
+\par Fig.~\ref{fig:correlacion} shows the hourly number of rainfall events for two ranges of intensities measured at rain gauges, and their average Spearman correlation with reported landslide in DAGRD database. Low rainfall intensity dominated the afternoon (13:00 to 18:00) and around midnight (21:00 to 2:00 AM), whereas heavy rainfall ($>$15~mm/h) peaked in the afternoon (13:00 to 17:00). The correlation with landslide reports was highest during nighttime and early morning hours (20:00 to 5:00), coinciding with mostly low, persistent rainfall intensity. Conversely, the correlation was lowest in the early afternoon, when high-intensity rainfall was most frequent. It is worth noting that rainfall events exceeding 15 mm are roughly 20 times less frequent than those in the 1–15 mm class, so the hourly correlation may be driven predominantly by more abundant low-intensity events.
+
+
+\begin{figure}[ht!]
+  \centering
+  \includegraphics[width=0.75\textwidth]{figures/fig04.png}
+  \caption{Mean daily rainfall distribution and reported landslides in GEOHAZARDS database throughout the year, stratified by ENSO phases, 1950-2023. Thin lines are daily rainfall for each ENSO phase, while thick lines are the 7-day smoothed averages.}
+  \label{fig:daily}
+\end{figure}
+
+
+\begin{figure}[ht!]
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/fig05.png}
+  \caption{Pattern of average hourly rainfall and reported landslides in DAGRD database (bubbles) per month during different ENSO phases (panels), from January 2010 to December 2023. Marginal plots show hourly totals of landslide reports; blue line is mean hourly rainfall.}
+  \label{fig:hourly_monthly_ENSO}
+\end{figure}
+
+\begin{figure}[ht!]
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/fig06.png}
+  \caption{Spearman correlation coefficients of rainfall-event intensities and reported landslides in DAGRD database. Black line is the hourly average correlation coefficient between landslide counts and rainfall measurements from EPM and SIATA rain gauges; whiskers are $\pm$1~$\sigma$. Histograms show number of rainfall events categorized by intensity, i.e. low (1–15 mm/h, blue), and high ($>$15 mm/h, green). Events with intensities > 15 mm account for only about 5 \% of the sample, which may bias the correlation toward the behavior of the low-intensity class.}
+  \label{fig:correlacion}
+\end{figure}
+
+\section{Rainfall intensities and landslide distribution}
+
+
+\par Figure~\ref{fig:number} illustrates the spatial distribution of rainfall events and landslides across the Aburrá Valley. Panels (a) and (b) display the frequency of low-intensity ($<$ 15 mm/h) and high-intensity ($>$ 15 mm/h) rainfall events, respectively, recorded by 500-m resolution of the weather radar. Black dots denote landslide occurrences compiled from the GEOHAZARDS database and remote-sensing inventories (Table~\ref{tab:landslides}). Both low- and high-intensity events are most frequent in the northeastern and southwestern sectors, with low-intensity events exceeding 500 in these regions and high-intensity events surpassing 150 in the southwest. Landslides occur valley‑wide but cluster in five principal areas: one in the north; two in the northwest and east; and two in the west and southwest. The western and southwestern clusters overlap zones of abundant rainfall of both intensities, whereas the northern, northwestern, and eastern clusters correspond to areas of relatively fewer rainfall events, suggesting that additional factors—such as urban expansion, altered drainage, and varied soil types—may trigger slope failure there.
+
+
+\par Figure~\ref{fig:day_night} maps the spatial distribution of daytime and nighttime rainfall events and reported landslides within the Medellín district—the only part of the Aburrá Valley for which both event timing and hourly landslide reports are available. Panels (a) and (b) show the number of low-intensity rainfall events ($<$ 15 mm/h) recorded between 06:00–18:00 and 18:00–06:00, respectively, while panels (c) and (d) display high-intensity events ($>$ 15 mm/h) for the same two time windows. Black circles mark landslides documented during the respective daytime (a, c) and nighttime (b, d) periods; a green star indicates the radar site.
+
+\par Low-intensity rainfall ($<$ 15 mm/h) is most frequent on the western rural flanks during the day, yet shifts toward the central-western sector at night, where both urban and peri-urban areas coincide. High-intensity ($>$ 15 mm/h) events cluster in the southwest and west during the day, and, to a lesser extent, persist southwestward at night, though peak counts remain decidedly diurnal. Landslide reports, by contrast, concentrate along the northeastern hillslopes, extend across parts of the eastern escarpment, and form smaller clusters in the northwest and southwest. These patterns reveal no straightforward spatial correspondence between landslide density and the sheer number of rainfall events. Many reported slope failures likely stem from anthropogenic factors—such as poorly regulated construction and compromised drainage—rather than rainfall alone, complicating direct rainfall–landslide correlations in this urban setting. \revtwo{This interpretation is supported by the spatial coincidence between reported landslides and the urban footprint highlighted in Fig.~\ref{fig:day_night}. Most landslides cluster along the upper hillslopes within or immediately upslope of urbanized areas, where road cuts, slope modifications, and altered drainage networks are common. This spatial configuration provides a clear example of how anthropogenic terrain modification amplifies landslide occurrence independently of the sheer frequency of rainfall events.}
+
+
+
+
+\begin{figure}[ht!]
+  \begin{minipage}{.48\linewidth}
+    \centering
+  \includegraphics[width=0.9\textwidth]{figures/fig07a.png}
+  \end{minipage}\quad
+  \begin{minipage}{.48\linewidth}
+    \centering
+      {\includegraphics[width=0.9\textwidth]{figures/fig07b.png}}
+  \end{minipage}
+    \caption{Number of rainfall events and GEOHAZARDS and remote-sensing landslide inventories in the Aburrá Valley. (a) Number of rainfall events with intensities $<$ 15 mm/h. (b) Number of rainfall events with intensities $>$ 15 mm/h. The color gradient indicates the frequency of rainfall events recorded by the 500 m-resolution weather radar. Black dots mark reported landslides.}
+    \label{fig:number}
+\end{figure}
+
+\begin{figure}[ht!]
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/fig08.png}
+  \caption{Day- and nighttime rainfall event frequencies and reported landslides in the Medellín district. (a) Density of low-intensity rainfall events ($<$ 15 mm/h) detected by radar between 06:00–18:00. (b) Same as (a) for 18:00–06:00 (nighttime). (c) Density of high-intensity events ($>$ 15 mm/h) at 06:00–18:00 (daytime). (d) Same as (c) for 18:00–06:00 (nighttime). Colors show the total number of events per 500 m radar pixel accumulated over 2016–2023 (note different color-bar ranges for low- vs. high-intensity panels).Black circles denote landslides whose failure times fall within the corresponding diurnal window; the black arc symbol indicates the location of the weather radar. \revtwo{The hatched area delineates the urban extent, highlighting that most reported landslides concentrate along urban and peri-urban hillslopes rather than in sectors with the highest number of rainfall events.}}
+  \label{fig:day_night}
+\end{figure}
+
+
+\section{Discussion}
+
+\par We investigated the relationship between rainfall totals, intensity, and reported landslide timing and locations in the Aburrá Valley, northern Colombian Andes, from annual to hourly intervals. By compiling complementary data, we avoided the limitations of each source and obtained a broader perspective on rainfall variability and landslide occurrences. The EPM network, for example, provides reliable point measurements over nearly 70 years (1948–2017) (Fig.~\ref{fig:annual}–\ref{fig:daily}), whereas the SIATA network offers high-resolution data, though only for 2012–present (Figs.~\ref{fig:hourly_monthly_ENSO}–\ref{fig:correlacion}) (Table~\ref{tab:rainfall}). The C-band radar delivers high-resolution rainfall estimates, but only as of 2016 (Figs.~\ref{fig:number}). 
+
+\par Although the GEOHAZARDS historical records (2,083 records) and emergency reports from DAGRD (1,318 records) provide time stamps for landslides, their spatial accuracy is moderate with a bias towards urban areas. \revone{For the spatial analyses shown in Fig.~\ref{fig:number}, we therefore used landslide locations from the GEOHAZARDS and remote-sensing inventories only.} We complemented these data with those detected from remote sensing (5,962 records), offering a catalogue mainly covering rural areas with high positional accuracy, though without information on landslide timing.\\
+
+\par Our findings indicate that reported landslides are correlated with several rainfall characteristics in the Aburrá Valley, though variably across time intervals, and with influences by the El Niño-Southern Oscillation (ENSO). Years of higher landslide activity generally corresponded to rainfall totals above average, at least between 1980 and 2023 (Fig.~\ref{fig:annual}). Rainfall during El Niño was 20–30\% lower than during La Niña, when landslide reports were also fewer. Still, landslide counts align even more with the bimodal annual rainfall regime, with peaks in AMJ and SON. This finding suggests a connection between seasonal rainfall patterns and slope instability, highlighting how rainfall peaks may favor more landslides. Overprinted on this relationship is a pronounced bimodal diurnal cycle during both rainy seasons, with intensive convective rainfall events in the afternoon, followed by lower-intensity, but prolonged, nocturnal rainfall.
+
+\par The reported landslide timing was most strongly correlated with nighttime peaks in low-intensity rainfall, but negatively correlated with low- and high-intensity peaks in the early afternoon (Fig.~\ref{fig:correlacion}). We also observe that reported landslides cluster in areas where both low-intensity ($<$ 15 mm/h) and high-intensity ($>$ 15 mm/h) rainfall events are most frequent, particularly along the western and southwestern flanks of the Aburrá Valley (Fig.~\ref{fig:number}). These mountainous areas are subject to frequent and intensive rainfall events. The combination of steep hillslopes and sustained high rainfall intensity might create conditions conducive to landslides. Yet, a distinct spatial correlation with high-intensity rain is elusive (Fig.~\ref{fig:number}b.). The clustering of landslides in the central-eastern parts of the valley appears to be unrelated to high-intensity rainfall, particularly during nighttime (Fig.~\ref{fig:day_night}d.). These areas are mostly urban with gentler slopes and a likely anthropogenic effect on slope stability: the expansion of sealed surfaces, altered drainage systems, and land-use changes likely reduce the resilience of these slopes to intensive rainfall \citep{Nieto2025CoupledLandslides}.
+
+\subsection{Role of El Niño-Southern Oscillation (ENSO)}
+
+\par Phases of the El Niño-Southern Oscillation (ENSO) regulate the intensity, frequency, and temporal distribution of rainfall in the northern Colombian Andes \citep{Poveda1995FeedbacksPhenomena, Poveda2004LaDiurna}. La Niña is mostly associated with above-average rainfall, whereas El Niño often induces drier conditions \citep{Poveda2011Hydro-climaticHotspots, Bedoya-Soto2019Seasonal19982005}. In the Arrubá Valley, we observe that strong La Niña events were accompanied by notable increases in landslide occurrences. 
+
+\par The rainfall pattern across the northern Colombian Andes—including our study area in the Aburrá Valley—responds to ENSO fluctuations through the modulation of the Chocó Low‐Level Jet (LLJ), which pushes moisture from the Pacific Ocean inland (\cite{Mesa1999SpatialColombia}). During La Niña, higher temperature differences across the Pacific strengthen the Chocó LLJ (\cite{Poveda2011Hydro-climaticHotspots}). This increases moisture transport into the Andes, and raises rainfall, particularly in the second rainy season (SON) \citep{Bedoya-Soto2019Seasonal19982005, Pabon2001ClimaticSpanish}. Our data for Aburrá Valley indicate that the second rainy season begins earlier during La Niña, compared to neutral or El Niño years \citep{Urrea2019SeasonalityColombia}. Still, the main effect of ENSO is enhanced rainfall during dry periods before the rainy seasons. Hence, SON were significantly wetter compared to neutral ENSO phases.
+
+\par While landslide occurrences increased during the first rainy season (MAM) regardless of ENSO phase, most landslides were recorded during neutral conditions (Fig.~\ref{fig:monthly}). Strong phases of La Niña and El Niño mainly occurred at the beginning and end of the year. During the mid-year dry season, neutral phases or weak ENSO phases were more common (Fig.~\ref{fig:annual}). This observation supports the notion that ENSO affects landslide occurrence via enhanced rainfall in dry instead of rainy seasons. The influence of ENSO may thus more likely involve higher soil moisture before the onset of, instead of higher rainfall intensity during, the rainy seasons. This interpretation is consistent with the highest landslide number recorded in the early 2000s, when a moderate to strong La Niña persisted throughout the entire year (Fig.~\ref{fig:annual}).   
+
+\par Our analysis of the diurnal rainfall cycle reveals a bimodal pattern across different ENSO phases. Rainfall intensity was consistently lowest in the morning (08:00-12:00) irrespective of ENSO phase (Fig.~\ref{fig:hourly_monthly_ENSO}). However, for the remainder of the day, rainfall intensity varied significantly with ENSO. Rain was less intensive during El Niño and higher during La Niña, particularly during nighttime in the first wet season, and afternoons during the second wet season. La Niña had higher rainfall intensity with a more extensive bimodal pattern of daily rainfall almost throughout the entire year. Still, landslides did occur during some El Niño phases (1993-1994, 1997-1998, and 2016-2017), and showcase the variable relationship between rainfall and landslide susceptibility.
+
+\subsection{Rainfall intensity and antecedent conditions}
+
+ \par The distribution of landslides is also determined by both daily and hourly rainfall characteristics. While wet years or rainfall seasons maintain high levels of soil water content, short-term rainfall events are essential to initiate landslides by increasing pore pressure or reducing suction. Hourly-scale rainfall fluctuations, such as sudden intense rainfall bursts, can rapidly change soil moisture conditions, while prolonged nighttime rainfall further saturates hillslopes.
+ 
+\par The diurnal rainfall cycle in the northern Colombian Andes is characterized by a nighttime rainfall peak during the dry season and an afternoon peak during the rest of the year. The nighttime peak is largely driven by mesoscale convective systems, which bring sustained, low-intensity rain, while the afternoon peak results from convective heating causing intense, short-duration rainfall events. These processes are reflected by the reduced average correlations among rain gauge stations during the afternoon, which subsequently rise during the nighttime (Fig.~\ref{fig:correlacion}). The alternating cycle of high-intensity, short-duration rainfall events may lead to rapid increases in pore pressure, whereas prolonged periods of moderate rainfall contribute to extended soil saturation, both of which are crucial in predisposing slopes to failure.
+
+\par During October and November, the afternoon peak had higher rainfall intensities compared to those during the first rainy season, whereas nighttime rainfall was slightly more intensive in May and June. Transition phases between the wet and dry seasons featured both intense afternoon rainfall and prolonged nighttime rain, which together led to a marked increase in landslides (Fig.~\ref{fig:hourly_monthly_ENSO}). This interplay between short-duration high-intensity storms and sustained overnight rainfall is critical because it saturates the soil, raises pore-water pressure, and triggers slope failure. This bimodal pattern is also strongly influenced by ENSO: during El Niño years, the bimodal cycle weakened in the second rainy season and was hardly detectable in May, corresponding to the highest landslide activity during this period. The reduction in the bimodal pattern during El Niño is primarily due to the suppression of convective activity and reduced atmospheric moisture, leading to less intense afternoon rainfall. In contrast, during La Niña, enhanced atmospheric moisture and more favorable conditions for convection sustain the bimodal pattern from March to November, thus likely triggering more landslides in these months.
+
+\par Our results show that landslide reports were more frequent during nighttime, indicating that low-intensity, long-duration rainfall may more readily trigger slope failure than high-intensity, short-duration events. This observation may reflect differences in infiltration dynamics: when rainfall intensity surpasses the infiltration capacity of the soil, runoff occurs, reducing the potential for deep infiltration. Conversely, lower-intensity, prolonged rainfall enables greater infiltration and sustained soil saturation that can raise pore pressures to critical levels, thereby increasing the susceptibility of slope failures. Mesoscale Convective Systems are largely responsible low-intense, long-duration rainfall during nighttime, and often originate over the Gulf of Panama and the Colombian Pacific coast.
+
+\subsection{Role of human disturbance}
+
+\par Despite the control that rainfall might have on many of the reported landslides, our data contain numerous landslide reports without corresponding high rainfall, particularly in the central and central-eastern parts, urbanized Aburrá Valley \citep{Nieto2025CoupledLandslides}. There, anthropogenic influences such as land-use changes, deforestation, and urban sprawl, likely exacerbated slope instability. Rapid population growth has driven people and their assets into increasingly steep terrain. Unregulated construction, excavation, cut-and-fill slopes, road building, disrupted drainage patterns, increased loading on slopes might have compromised slope stability \citep{Nieto2025CoupledLandslides}. Such modification may reduce slope stability, and make landslides more likely even during moderate rainfall events.
+
+\par Figure~\ref{fig:urban_ratio} shows the Frequency Ratio (FR) of landslide occurrences for each class of slope, aspect, and elevation, normalised by the areal extent of those classes in urban and rural zones. Urban landslides occurred on less steep, as well as lower-lying, slopes compared to rural landslides, which are distributed across steeper terrains. The hillslope aspect is quite similar between urban and rural landslides, and both types have a broad range of orientations. \revtwo{Concentrated infiltration and enhanced surface erosion in built environments likely play an important role in urban landslide triggering, particularly where drainage networks, paved surfaces, and artificial cuts concentrate runoff and promote rapid subsurface flow. However, systematic data on landslide volume and failure depth are largely unavailable for the Aburrá Valley. Existing landslide inventories primarily document event location and timing, but lack consistent information on landslide geometry, volume, or depth, especially in urban settings where rapid cleanup and emergency interventions often obscure failure characteristics. As a result, a quantitative comparison of landslide volumes and depths between urban and rural areas is not currently feasible and remains an important topic for future data collection and research.}
+
+
+\par We use the Oceanic Niño Index (ONI), the three‑month running mean sea‑surface‑temperature anomaly averaged over the Niño‑3.4 region (5° N–5° S, 170°–120° W). Values $\leq$ +0.5 °C mark El Niño, $\geq$ –0.5 °C mark La Niña, and intermediate values denote neutral conditions. ONI is a concise measure of the phase and strength of ENSO. Fig.~\ref{fig:urban-enso} shows that the ONI distributions for landslides in urban and rural areas are similarly broad, though the median in urban areas is slightly higher. A Mann–Whitney U test indicates that the difference between the urban and rural ONI samples is statistically significant ($p=1.5\times10^{-4}$), although the effect size is small (Hodges–Lehmann shift ≈ 0.12 °C). Urban landslides therefore tended to occur under slightly warmer (or less cool) ENSO conditions than rural ones. \revtwo{This pattern suggests that landslides in rural areas are more frequently triggered
+during colder ENSO phases, when rainfall events are more frequent and persistent, even if individual intensities are moderate. In contrast, urban landslides tend to occur under slightly warmer or neutral ENSO conditions, likely requiring more intense or short-duration rainfall to overcome the stabilizing effect of engineered slopes and altered drainage conditions.}
+
+\par The differences between urban and rural landslide characteristics (Figs.~\ref{fig:urban_ratio}, \ref{fig:urban-enso}) highlight how anthropogenic factors may have contributed to slope failure. Urban landslides at low elevations and on gentle slopes may reflect how human modification can induce instability even in accessible terrain. The wider distribution of ONI values in urban landslides suggests that slope failures here may occur under a broader range of climatic conditions. We interpret this as an indication that artificially altered drainage, cut-and-fill construction, and deforestation reduced slope stability thresholds, making urban slopes more susceptible to failure even during less extreme ENSO phases. In contrast, rural slopes may require more pronounced rainfall anomalies to reach failure. 
+
+\par Given that ONI is a basin-scale climate indicator, this modest shift likely reflects secondary effects—such as how ENSO modifies local rainfall totals—rather than a direct physical control. We caution against over-interpreting the result; additional analyses that link ONI to rainfall intensity or soil moisture at the slope scale would be required to confirm whether anthropogenic slope modifications lower the rainfall threshold for failure in urban areas.
+
+\begin{figure}[ht!]
+    \centering
+  \includegraphics[width=0.9\textwidth]{figures/fig09.png}
+    \caption{Frequency ratio of landslides in urban (yellow) and rural (green) areas for three terrain variables (Slope, Aspect and Elevation). The ratio normalizes landslide counts by the proportion of each class within the respective zone.}
+    \label{fig:urban_ratio}
+\end{figure}
+
+\begin{figure}[ht!]
+    \centering
+  \includegraphics[width=0.3\textwidth]{figures/fig10.png}
+    \caption{Distribution of Oceanic Niño Index (ONI) values at the time of each reported landslide in urban (yellow) and rural (green) areas. Shaded bands mark La Niña (ONI $\leq$ –0.5, blue), neutral (–0.5 $<$ ONI $<$ 0.5, gray), and El Niño (ONI $\geq$ 0.5, red) conditions.}
+    \label{fig:urban-enso}
+\end{figure}
+
+
+\section{Conclusion}\label{sec13}
+
+\par We analysed the relationship between rainfall and reported landslides in the northern Colombian Andes, with a focus on multiple durations. Our findings demonstrate that rainfall is a critical factor influencing landslides, particularly during La Niña phases, which enhance rainfall during otherwise dry periods, raising soil moisture and predisposing slopes to failure. Rainfall is bimodal both seasonally and diurnally, with peaks in the afternoon and nighttime, and significantly correlated with documented landslide occurrence by maintaining high soil moisture and elevating pore pressures.
+
+\par The sesonal peaks of the bimodal rainfall timing in the Aburrá Valley—with peaks in AMJ and SON are accompanied by higher landslide counts. These peaks are periods of the highest rainfall intensity and duration, which saturates soils and thus reduces their strength. The SON season is also strongly influenced by La Niña, which leads to extended rainfall durations, causing prolonged soil saturation and increased susceptibility to landslides. In contrast, El Niño was associated with reduced rainfall and less landslide activity. However, even during El Niño, some intensive localized rainfall events triggered landslides, especially in areas where human activities have compromised slope stability. Diurnal rainfall patterns were also linked to slope-failure reports, with afternoon convective rainfall peaks and prolonged nocturnal rainfall being times of highest landslide activity.
+
+\par Documented landslides in the Aburrá Valley cluster not only in areas with frequent, high-intensity rainfall (particularly along the western fringes with steep topography) but also in zones where anthropogenic interventions exacerbate slope instability, even under lower rainfall intensities, such as on the eastern slopes. 
+
+\par Our findings have implications for developing effective landslide early warning in the Aburrá Valley and similar regions. Warning solely based on rainfall thresholds may want to take into account both the natural climatic drivers of rainfall variability, such as ENSO, and the human factors that influence slope stability. Our study shows how considering high-resolution rainfall data from multiple sources, including radar, and in-situ rain gauges, can aid such threshold-based models. At the interannual scale, LEWS should incorporate forecasts of ENSO phases to anticipate periods of increased landslide occurrence during La Niña. At the intra-annual scale, the bimodal rainfall pattern in the Aburrá Valley provides insight into heightened landslide hazard during AMJ and SON. \revtwo{At the diurnal scale, this behavior can be more effectively captured by using cumulated rainfall thresholds computed over moving temporal windows (e.g., several hours to one day), rather than by issuing discrete warnings tied to specific times of day. Such mobile accumulation intervals allow rainfall intensity and duration during afternoon and nighttime periods to be integrated into a single triggering metric, providing a more physically meaningful basis for landslide early warning.} By considering these temporal scales, LEWS can provide more accurate and timely warnings, allowing for better preparation and response to landslide events.
+
+
+
+
+
+%\section{Results}\label{sec2}
+
+%Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text.
+
+%\section{This is an example for first level head---section head}\label{sec3}
+
+%\subsection{This is an example for second level head---subsection head}\label{subsec2}
+
+%\subsubsection{This is an example for third level head---subsubsection head}\label{subsubsec2}
+
+%Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. 
+
+%\section{Equations}\label{sec4}
+
+%Equations in \LaTeX\ can either be inline or on-a-line by itself (``display equations''). For
+%inline equations use the \verb+$...$+ commands. E.g.: The equation
+%$H\psi = E \psi$ is written via the command \verb+$H \psi = E \psi$+.
+
+%For display equations (with auto generated equation numbers)
+%one can use the equation or align environments:
+%\begin{equation}
+%\|\tilde{X}(k)\|^2 \leq\frac{\sum\limits_{i=1}^{p}\left\|\tilde{Y}_i(k)\right\|^2+\sum\limits_{j=1}^{q}\left\|\tilde{Z}_j(k)\right\|^2 }{p+q}.\label{eq1}
+%\end{equation}
+%where,
+%\begin{align}
+%D_\mu &=  \partial_\mu - ig \frac{\lambda^a}{2} A^a_\mu \nonumber \\
+%F^a_{\mu\nu} &= \partial_\mu A^a_\nu - \partial_\nu A^a_\mu + g f^{abc} A^b_\mu A^a_\nu \label{eq2}
+%\end{align}
+%Notice the use of \verb+\nonumber+ in the align environment at the end
+%of each line, except the last, so as not to produce equation numbers on
+%lines where no equation numbers are required. The \verb+\label{}+ command
+%should only be used at the last line of an align environment where
+%\verb+\nonumber+ is not used.
+%\begin{equation}
+%Y_\infty = \left( \frac{m}{\textrm{GeV}} \right)^{-3}
+%    \left[ 1 + \frac{3 \ln(m/\textrm{GeV})}{15}
+%    + \frac{\ln(c_2/5)}{15} \right]
+%\end{equation}
+%The class file also supports the use of \verb+\mathbb{}+, \verb+\mathscr{}+ and
+%\verb+\mathcal{}+ commands. As such \verb+\mathbb{R}+, \verb+\mathscr{R}+
+%and \verb+\mathcal{R}+ produces $\mathbb{R}$, $\mathscr{R}$ and $\mathcal{R}$
+%respectively (refer Subsubsection~\ref{subsubsec2}).
+
+%\section{Tables}\label{sec5}
+
+%Tables can be inserted via the normal table and tabular environment. To put
+%footnotes inside tables you should use \verb+\footnotetext[]{...}+ tag.
+%The footnote appears just below the table itself (refer Tables~\ref{tab1} and \ref{tab2}). 
+%For the corresponding footnotemark use \verb+\footnotemark[...]+
+
+%\begin{table}[h]
+%\caption{Caption text}\label{tab1}%
+%\begin{tabular}{@{}llll@{}}
+%\toprule
+%\textbf{Source} & \textbf{Description}  & \textbf{Data Characteristics} & \textbf{Time Period}\\
+%\midrule
+%\textbf{In Situ Rain Gauges (EPM)}    & 16 rain gauge stations installed in the Aburrá Valley by Empresas Públicas de Medellín (EPM)   & data 2  & data 3  \\
+%row 2    & data 4   & data 5\footnotemark[1]  & data 6  \\
+%row 3    & data 7   & data 8  & data 9\footnotemark[2]  \\
+%\botrule
+%\end{tabular}
+%\footnotetext{Source: This is an example of table footnote. This is an example of table footnote.}
+%\footnotetext[1]{Example for a first table footnote. This is an example of table footnote.}
+%\footnotetext[2]{Example for a second table footnote. This is an example of table footnote.}
+%\end{table}
+
+
+%\usepackage{tabularx} % en el preámbulo
+%\usepackage{booktabs} % recomendado para tablas limpias
+
+% \begin{table}[h]
+% \caption{Caption text}\label{tab1}
+% \centering
+% \begin{tabularx}{\textwidth}{lX X l}
+% \toprule
+% \textbf{Source} & \textbf{Description} & \textbf{Data Characteristics} & \textbf{Time Period} \\
+% \midrule
+% \textbf{In Situ Rain Gauges (EPM)} & 
+% 16 rain gauge stations installed in the Aburrá Valley by Empresas Públicas de Medellín (EPM). &
+% data 2 & data 3 \\
+% row 2 & data 4 & data 5\footnotemark[1] & data 6 \\
+% row 3 & data 7 & data 8 & data 9\footnotemark[2] \\
+% \botrule
+% \end{tabularx}
+% \footnotetext{Source: This is an example of table footnote.}
+% \footnotetext[1]{Example for a first table footnote.}
+% \footnotetext[2]{Example for a second table footnote.}
+% \end{table}
+
+
+% \noindent
+% The input format for the above table is as follows:
+
+%%=============================================%%
+%% For presentation purpose, we have included  %%
+%% \bigskip command. Please ignore this.       %%
+%%=============================================%%
+% \bigskip
+% \begin{verbatim}
+% \begin{table}[<placement-specifier>]
+% \caption{<table-caption>}\label{<table-label>}%
+% \begin{tabular}{@{}llll@{}}
+% \toprule
+% Column 1 & Column 2 & Column 3 & Column 4\\
+% \midrule
+% row 1 & data 1 & data 2	 & data 3 \\
+% row 2 & data 4 & data 5\footnotemark[1] & data 6 \\
+% row 3 & data 7 & data 8	 & data 9\footnotemark[2]\\
+% \botrule
+% \end{tabular}
+% \footnotetext{Source: This is an example of table footnote. 
+% This is an example of table footnote.}
+% \footnotetext[1]{Example for a first table footnote.
+% This is an example of table footnote.}
+% \footnotetext[2]{Example for a second table footnote. 
+% This is an example of table footnote.}
+% \end{table}
+% \end{verbatim}
+% \bigskip
+%%=============================================%%
+%% For presentation purpose, we have included  %%
+%% \bigskip command. Please ignore this.       %%
+%%=============================================%%
+
+% \begin{table}[h]
+% \caption{Example of a lengthy table which is set to full textwidth}\label{tab2}
+% \begin{tabular*}{\textwidth}{@{\extracolsep\fill}lcccccc}
+% \toprule%
+% & \multicolumn{3}{@{}c@{}}{Element 1\footnotemark[1]} & \multicolumn{3}{@{}c@{}}{Element 2\footnotemark[2]} \\\cmidrule{2-4}\cmidrule{5-7}%
+% Project & Energy & $\sigma_{calc}$ & $\sigma_{expt}$ & Energy & $\sigma_{calc}$ & $\sigma_{expt}$ \\
+% \midrule
+% Element 3  & 990 A & 1168 & $1547\pm12$ & 780 A & 1166 & $1239\pm100$\\
+% Element 4  & 500 A & 961  & $922\pm10$  & 900 A & 1268 & $1092\pm40$\\
+% \botrule
+% \end{tabular*}
+% \footnotetext{Note: This is an example of table footnote. This is an example of table footnote this is an example of table footnote this is an example of~table footnote this is an example of table footnote.}
+% \footnotetext[1]{Example for a first table footnote.}
+% \footnotetext[2]{Example for a second table footnote.}
+% \end{table}
+
+% In case of double column layout, tables which do not fit in single column width should be set to full text width. For this, you need to use \verb+\begin{table*}+ \verb+...+ \verb+\end{table*}+ instead of \verb+\begin{table}+ \verb+...+ \verb+\end{table}+ environment. Lengthy tables which do not fit in textwidth should be set as rotated table. For this, you need to use \verb+\begin{sidewaystable}+ \verb+...+ \verb+\end{sidewaystable}+ instead of \verb+\begin{table*}+ \verb+...+ \verb+\end{table*}+ environment. This environment puts tables rotated to single column width. For tables rotated to double column width, use \verb+\begin{sidewaystable*}+ \verb+...+ \verb+\end{sidewaystable*}+.
+
+% \begin{sidewaystable}
+% \caption{Tables which are too long to fit, should be written using the ``sidewaystable'' environment as shown here}\label{tab3}
+% \begin{tabular*}{\textheight}{@{\extracolsep\fill}lcccccc}
+% \toprule%
+% & \multicolumn{3}{@{}c@{}}{Element 1\footnotemark[1]}& \multicolumn{3}{@{}c@{}}{Element\footnotemark[2]} \\\cmidrule{2-4}\cmidrule{5-7}%
+% Projectile & Energy	& $\sigma_{calc}$ & $\sigma_{expt}$ & Energy & $\sigma_{calc}$ & $\sigma_{expt}$ \\
+% \midrule
+% Element 3 & 990 A & 1168 & $1547\pm12$ & 780 A & 1166 & $1239\pm100$ \\
+% Element 4 & 500 A & 961  & $922\pm10$  & 900 A & 1268 & $1092\pm40$ \\
+% Element 5 & 990 A & 1168 & $1547\pm12$ & 780 A & 1166 & $1239\pm100$ \\
+% Element 6 & 500 A & 961  & $922\pm10$  & 900 A & 1268 & $1092\pm40$ \\
+% \botrule
+% \end{tabular*}
+% \footnotetext{Note: This is an example of table footnote this is an example of table footnote this is an example of table footnote this is an example of~table footnote this is an example of table footnote.}
+% \footnotetext[1]{This is an example of table footnote.}
+% \end{sidewaystable}
+
+% \section{Figures}\label{sec6}
+
+% As per the \LaTeX\ standards you need to use eps images for \LaTeX\ compilation and \verb+pdf/jpg/png+ images for \verb+PDFLaTeX+ compilation. This is one of the major difference between \LaTeX\ and \verb+PDFLaTeX+. Each image should be from a single input .eps/vector image file. Avoid using subfigures. The command for inserting images for \LaTeX\ and \verb+PDFLaTeX+ can be generalized. The package used to insert images in \verb+LaTeX/PDFLaTeX+ is the graphicx package. Figures can be inserted via the normal figure environment as shown in the below example:
+
+%%=============================================%%
+%% For presentation purpose, we have included  %%
+%% \bigskip command. Please ignore this.       %%
+%%=============================================%%
+% \bigskip
+% \begin{verbatim}
+% \begin{figure}[<placement-specifier>]
+% \centering
+% \includegraphics{<eps-file>}
+% \caption{<figure-caption>}\label{<figure-label>}
+% \end{figure}
+% \end{verbatim}
+% \bigskip
+%%=============================================%%
+%% For presentation purpose, we have included  %%
+%% \bigskip command. Please ignore this.       %%
+%%=============================================%%
+
+% \begin{figure}[h]
+% \centering
+% \includegraphics[width=0.9\textwidth]{fig.eps}
+% \caption{This is a widefig. This is an example of long caption this is an example of long caption  this is an example of long caption this is an example of long caption}\label{fig1}
+% \end{figure}
+
+% In case of double column layout, the above format puts figure captions/images to single column width. To get spanned images, we need to provide \verb+\begin{figure*}+ \verb+...+ \verb+\end{figure*}+.
+
+% For sample purpose, we have included the width of images in the optional argument of \verb+\includegraphics+ tag. Please ignore this. 
+
+% \section{Algorithms, Program codes and Listings}\label{sec7}
+
+% Packages \verb+algorithm+, \verb+algorithmicx+ and \verb+algpseudocode+ are used for setting algorithms in \LaTeX\ using the format:
+
+%%=============================================%%
+%% For presentation purpose, we have included  %%
+%% \bigskip command. Please ignore this.       %%
+%%=============================================%%
+% \bigskip
+% \begin{verbatim}
+% \begin{algorithm}
+% \caption{<alg-caption>}\label{<alg-label>}
+% \begin{algorithmic}[1]
+% . . .
+% \end{algorithmic}
+% \end{algorithm}
+% \end{verbatim}
+% \bigskip
+%%=============================================%%
+%% For presentation purpose, we have included  %%
+%% \bigskip command. Please ignore this.       %%
+%%=============================================%%
+
+% You may refer above listed package documentations for more details before setting \verb+algorithm+ environment. For program codes, the ``verbatim'' package is required and the command to be used is \verb+\begin{verbatim}+ \verb+...+ \verb+\end{verbatim}+. 
+
+% Similarly, for \verb+listings+, use the \verb+listings+ package. \verb+\begin{lstlisting}+ \verb+...+ \verb+\end{lstlisting}+ is used to set environments similar to \verb+verbatim+ environment. Refer to the \verb+lstlisting+ package documentation for more details.
+
+% A fast exponentiation procedure:
+
+% \lstset{texcl=true,basicstyle=\small\sf,commentstyle=\small\rm,mathescape=true,escapeinside={(*}{*)}}
+% \begin{lstlisting}
+% begin
+%   for $i:=1$ to $10$ step $1$ do
+%       expt($2,i$);  
+%       newline() od                (*\textrm{Comments will be set flush to the right margin}*)
+% where
+% proc expt($x,n$) $\equiv$
+%   $z:=1$;
+%   do if $n=0$ then exit fi;
+%      do if odd($n$) then exit fi;                 
+%         comment: (*\textrm{This is a comment statement;}*)
+%         $n:=n/2$; $x:=x*x$ od;
+%      { $n>0$ };
+%      $n:=n-1$; $z:=z*x$ od;
+%   print($z$). 
+% end
+% \end{lstlisting}
+
+% \begin{algorithm}
+% \caption{Calculate $y = x^n$}\label{algo1}
+% \begin{algorithmic}[1]
+% \Require $n \geq 0 \vee x \neq 0$
+% \Ensure $y = x^n$ 
+% \State $y \Leftarrow 1$
+% \If{$n < 0$}\label{algln2}
+%         \State $X \Leftarrow 1 / x$
+%         \State $N \Leftarrow -n$
+% \Else
+%         \State $X \Leftarrow x$
+%         \State $N \Leftarrow n$
+% \EndIf
+% \While{$N \neq 0$}
+%         \If{$N$ is even}
+%             \State $X \Leftarrow X \times X$
+%             \State $N \Leftarrow N / 2$
+%         \Else[$N$ is odd]
+%             \State $y \Leftarrow y \times X$
+%             \State $N \Leftarrow N - 1$
+%         \EndIf
+% \EndWhile
+% \end{algorithmic}
+% \end{algorithm}
+
+%%=============================================%%
+%% For presentation purpose, we have included  %%
+%% \bigskip command. Please ignore this.       %%
+%%=============================================%%
+% \bigskip
+% \begin{minipage}{\hsize}%
+% \lstset{frame=single,framexleftmargin=-1pt,framexrightmargin=-17pt,framesep=12pt,linewidth=0.98\textwidth,language=pascal}% Set your language (you can change the language for each code-block optionally)
+% %%% Start your code-block
+% \begin{lstlisting}
+% for i:=maxint to 0 do
+% begin
+% { do nothing }
+% end;
+% Write('Case insensitive ');
+% Write('Pascal keywords.');
+% \end{lstlisting}
+% \end{minipage}
+
+% \section{Cross referencing}\label{sec8}
+
+% Environments such as figure, table, equation and align can have a label
+% declared via the \verb+\label{#label}+ command. For figures and table
+% environments use the \verb+\label{}+ command inside or just
+% below the \verb+\caption{}+ command. You can then use the
+% \verb+\ref{#label}+ command to cross-reference them. As an example, consider
+% the label declared for Figure~\ref{fig1} which is
+% \verb+\label{fig1}+. To cross-reference it, use the command 
+% \verb+Figure \ref{fig1}+, for which it comes up as
+% ``Figure~\ref{fig1}''. 
+
+% To reference line numbers in an algorithm, consider the label declared for the line number 2 of Algorithm~\ref{algo1} is \verb+\label{algln2}+. To cross-reference it, use the command \verb+\ref{algln2}+ for which it comes up as line~\ref{algln2} of Algorithm~\ref{algo1}.
+
+% \subsection{Details on reference citations}\label{subsec7}
+
+% Standard \LaTeX\ permits only numerical citations. To support both numerical and author-year citations this template uses \verb+natbib+ \LaTeX\ package. For style guidance please refer to the template user manual.
+
+% Here is an example for \verb+\cite{...}+: \cite{bib1}. Another example for \verb+\citep{...}+: \citep{bib2}. For author-year citation mode, \verb+\cite{...}+ prints Jones et al. (1990) and \verb+\citep{...}+ prints (Jones et al., 1990).
+
+% All cited bib entries are printed at the end of this article: \cite{bib3}, \cite{bib4}, \cite{bib5}, \cite{bib6}, \cite{bib7}, \cite{bib8}, \cite{bib9}, \cite{bib10}, \cite{bib11}, \cite{bib12} and \cite{bib13}.
+
+% \section{Examples for theorem like environments}\label{sec10}
+
+% For theorem like environments, we require \verb+amsthm+ package. There are three types of predefined theorem styles exists---\verb+thmstyleone+, \verb+thmstyletwo+ and \verb+thmstylethree+ 
+
+% %%=============================================%%
+% %% For presentation purpose, we have included  %%
+% %% \bigskip command. Please ignore this.       %%
+% %%=============================================%%
+% \bigskip
+% \begin{tabular}{|l|p{19pc}|}
+% \hline
+% \verb+thmstyleone+ & Numbered, theorem head in bold font and theorem text in italic style \\\hline
+% \verb+thmstyletwo+ & Numbered, theorem head in roman font and theorem text in italic style \\\hline
+% \verb+thmstylethree+ & Numbered, theorem head in bold font and theorem text in roman style \\\hline
+% \end{tabular}
+% \bigskip
+% %%=============================================%%
+% %% For presentation purpose, we have included  %%
+% %% \bigskip command. Please ignore this.       %%
+% %%=============================================%%
+
+% For mathematics journals, theorem styles can be included as shown in the following examples:
+
+% \begin{theorem}[Theorem subhead]\label{thm1}
+% Example theorem text. Example theorem text. Example theorem text. Example theorem text. Example theorem text. 
+% Example theorem text. Example theorem text. Example theorem text. Example theorem text. Example theorem text. 
+% Example theorem text. 
+% \end{theorem}
+
+% Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text.
+
+% \begin{proposition}
+% Example proposition text. Example proposition text. Example proposition text. Example proposition text. Example proposition text. 
+% Example proposition text. Example proposition text. Example proposition text. Example proposition text. Example proposition text. 
+% \end{proposition}
+
+% Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text.
+
+% \begin{example}
+% Phasellus adipiscing semper elit. Proin fermentum massa
+% ac quam. Sed diam turpis, molestie vitae, placerat a, molestie nec, leo. Maecenas lacinia. Nam ipsum ligula, eleifend
+% at, accumsan nec, suscipit a, ipsum. Morbi blandit ligula feugiat magna. Nunc eleifend consequat lorem. 
+% \end{example}
+
+% Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text.
+
+% \begin{remark}
+% Phasellus adipiscing semper elit. Proin fermentum massa
+% ac quam. Sed diam turpis, molestie vitae, placerat a, molestie nec, leo. Maecenas lacinia. Nam ipsum ligula, eleifend
+% at, accumsan nec, suscipit a, ipsum. Morbi blandit ligula feugiat magna. Nunc eleifend consequat lorem. 
+% \end{remark}
+
+% Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text.
+
+% \begin{definition}[Definition sub head]
+% Example definition text. Example definition text. Example definition text. Example definition text. Example definition text. Example definition text. Example definition text. Example definition text. 
+% \end{definition}
+
+% Additionally a predefined ``proof'' environment is available: \verb+\begin{proof}+ \verb+...+ \verb+\end{proof}+. This prints a ``Proof'' head in italic font style and the ``body text'' in roman font style with an open square at the end of each proof environment. 
+
+% \begin{proof}
+% Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. 
+% \end{proof}
+
+% Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text.
+
+% \begin{proof}[Proof of Theorem~{\upshape\ref{thm1}}]
+% Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. 
+% \end{proof}
+
+% \noindent
+% For a quote environment, use \verb+\begin{quote}...\end{quote}+
+% \begin{quote}
+% Quoted text example. Aliquam porttitor quam a lacus. Praesent vel arcu ut tortor cursus volutpat. In vitae pede quis diam bibendum placerat. Fusce elementum
+% convallis neque. Sed dolor orci, scelerisque ac, dapibus nec, ultricies ut, mi. Duis nec dui quis leo sagittis commodo.
+% \end{quote}
+
+% Sample body text. Sample body text. Sample body text. Sample body text. Sample body text (refer Figure~\ref{fig1}). Sample body text. Sample body text. Sample body text (refer Table~\ref{tab3}). 
+
+%\section{Methods}\label{sec11}
+
+%Topical subheadings are allowed. Authors must ensure that their Methods section includes adequate experimental and characterization data necessary for others in the field to reproduce their work. Authors are encouraged to include RIIDs where appropriate. 
+
+%\textbf{Ethical approval declarations} (only required where applicable) Any article reporting experiment/s carried out on (i)~live vertebrate (or higher invertebrates), (ii)~humans or (iii)~human samples must include an unambiguous statement within the methods section that meets the following requirements: 
+
+%%begin{enumerate}[1.]
+%\item Approval: a statement which confirms that all experimental protocols were approved by a named institutional and/or licensing committee. Please identify the approving body in the methods section
+
+%\item Accordance: a statement explicitly saying that the methods were carried out in accordance with the relevant guidelines and regulations
+
+%\item Informed consent (for experiments involving humans or human tissue samples): include a statement confirming that informed consent was obtained from all participants and/or their legal guardian/s
+%\end{enumerate}
+
+%If your manuscript includes potentially identifying patient/participant information, or if it describes human transplantation research, or if it reports results of a clinical trial then  additional information will be required. Please visit (\url{https://www.nature.com/nature-research/editorial-policies}) for Nature Portfolio journals, (\url{https://www.springer.com/gp/authors-editors/journal-author/journal-author-helpdesk/publishing-ethics/14214}) for Springer Nature journals, or (\url{https://www.biomedcentral.com/getpublished/editorial-policies\#ethics+and+consent}) for BMC.
+
+%\section{Discussion}\label{sec12}
+
+%Discussions should be brief and focused. In some disciplines use of Discussion or `Conclusion' is interchangeable. It is not mandatory to use both. Some journals prefer a section `Results and Discussion' followed by a section `Conclusion'. Please refer to Journal-level guidance for any specific requirements. 
+
+%\section{Conclusion}\label{sec13}
+
+%Conclusions may be used to restate your hypothesis or research question, restate your major findings, explain the relevance and the added value of your work, highlight any limitations of your study, describe future directions for research and recommendations. 
+
+%In some disciplines use of Discussion or 'Conclusion' is interchangeable. It is not mandatory to use both. Please refer to Journal-level guidance for any specific requirements. 
+
+\backmatter
+
+% \bmhead{Supplementary information}
+
+% If your article has accompanying supplementary file/s please state so here. 
+
+% Authors reporting data from electrophoretic gels and blots should supply the full unprocessed scans for key as part of their Supplementary information. This may be requested by the editorial team/s if it is missing.
+
+% Please refer to Journal-level guidance for any specific requirements.
+
+\bmhead{Acknowledgements}
+The authors wish to express their gratitude to the SIATA project, led by the Área Metropolitana del Valle de Aburrá (AMVA) and Universidad EAFIT, for providing access to historical rainfall data from the rain gauge network and the C-band weather radar. We also thank Empresas Públicas de Medellín (EPM) for sharing long-term precipitation records from 16 stations across the region. We are grateful to the GEOHAZARDS research group at the Universidad Nacional de Colombia, Medellín, for granting access to their landslide inventory for the Aburrá Valley. We also acknowledge the Departamento Administrativo de Gestión del Riesgo de Desastres of Medellín (DAGRD) for providing access to their database of reported landslides within the Medellín district.
+
+\section*{Declarations}
+
+\revone{\textbf{Funding}}  
+\revone{We gratefully acknowledge the support of the Alexander von Humboldt Foundation for awarding the first author a Georg Forster Research Fellowship for
+Experienced Researchers.. This research was also supported by Project 890-2020 funded by the Ministry of Science, Technology, and Innovation of Colombia (MinCiencias).}\\
+
+\revone{\textbf{Conflict of interest / Competing interests}}  
+\revone{The authors declare that they have no competing interests.}\\
+
+\revone{\textbf{Ethics approval and consent to participate}}  
+\revone{Not applicable.}\\
+
+\revone{\textbf{Consent for publication}}  
+\revone{Not applicable.}\\
+
+\revone{\textbf{Data availability}}  
+\revone{Rainfall data from the SIATA and EPM networks are available upon reasonable request to the corresponding institutions. Landslide inventories from GEOHAZARDS and DAGRD are subject to institutional access restrictions. The remote-sensing landslide inventory used in this study is described in Aristizábal and Korup (2025).}\\
+
+\revone{\textbf{Materials availability}}  
+\revone{Not applicable.}\\
+
+\revone{\textbf{Code availability}}  
+\revone{Custom scripts used for data processing and analysis are available from the corresponding author upon reasonable request.}\\
+
+\revone{\textbf{Author contributions}}  
+\revone{E.A. and O.K. designed the study. O.S. processed the rainfall and landslide data and performed the analyses. All authors contributed to the interpretation of results and to writing and revising the manuscript.}\\
+
+
+%\noindent
+%If any of the sections are not relevant to your manuscript, please include the heading and write `Not applicable' for that section. 
+
+%%===================================================%%
+%% For presentation purpose, we have included        %%
+%% \bigskip command. Please ignore this.             %%
+%%===================================================%%
+% \bigskip
+% \begin{flushleft}%
+% Editorial Policies for:
+
+% \bigskip\noindent
+% Springer journals and proceedings: \url{https://www.springer.com/gp/editorial-policies}
+
+% \bigskip\noindent
+% Nature Portfolio journals: \url{https://www.nature.com/nature-research/editorial-policies}
+
+% \bigskip\noindent
+% \textit{Scientific Reports}: \url{https://www.nature.com/srep/journal-policies/editorial-policies}
+
+% \bigskip\noindent
+% BMC journals: \url{https://www.biomedcentral.com/getpublished/editorial-policies}
+% \end{flushleft}
+
+% \begin{appendices}
+
+%\section{Section title of first appendix}\label{secA1}
+
+%An appendix contains supplementary information that is not an essential part of the text itself but which may be helpful in providing a more comprehensive understanding of the research problem or it is information that is too cumbersome to be included in the body of the paper.
+
+%%=============================================%%
+%% For submissions to Nature Portfolio Journals %%
+%% please use the heading ``Extended Data''.   %%
+%%=============================================%%
+
+%%=============================================================%%
+%% Sample for another appendix section			       %%
+%%=============================================================%%
+
+%% \section{Example of another appendix section}\label{secA2}%
+%% Appendices may be used for helpful, supporting or essential material that would otherwise 
+%% clutter, break up or be distracting to the text. Appendices can consist of sections, figures, 
+%% tables and equations etc.
+
+%\end{appendices}
+
+%%===========================================================================================%%
+%% If you are submitting to one of the Nature Portfolio journals, using the eJP submission   %%
+%% system, please include the references within the manuscript file itself. You may do this  %%
+%% by copying the reference list from your .bbl file, paste it into the main manuscript .tex %%
+%% file, and delete the associated \verb+\bibliography+ commands.                            %%
+%%===========================================================================================%%
+\bibliography{references}
+%\bibliography{sn-bibliography}% common bib file
+%% if required, the content of .bbl file can be included here once bbl is generated
+%%\input sn-article.bbl
+
+\end{document}
