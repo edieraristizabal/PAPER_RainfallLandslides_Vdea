@@ -12,3 +12,7 @@ DATA/shape_files/
 # Large geodata
 DATA/shape_files/
 
+
+# No subir datos pesados
+DATA/shape_files/
+
