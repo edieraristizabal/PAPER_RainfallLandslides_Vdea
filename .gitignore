@@ -1,6 +1,6 @@
 #DATA/rainfall/Hourly.csv
-#DATA/rainfall/
-#DATA/landslides/
+DATA/rainfall/
+DATA/landslides/
 DATA/shape_files/dem_aburra_12.tif
 DATA/shape_files/dem_amva_12.tif
 project.qgz
