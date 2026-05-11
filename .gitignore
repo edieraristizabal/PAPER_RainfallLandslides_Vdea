@@ -3,3 +3,9 @@
 .antigravity
 .claud
 .gemini
+
+# Archivos grandes (>50MB) — excluidos de git
+DATA/rainfall/Hourly.csv
+DATA/all_stations_SIATA_hourly.csv
+DATA/rainfall/EPM_hourly/
+DATA/rainfall/hourly_gauges_SIATA_EPM/
